@@ -1,0 +1,92 @@
+// Optional end-to-end suite. Requires Playwright and the Chrome browser.
+// Isolated contexts, a disposable database and a one-run review key.
+const assert = require("node:assert/strict");
+const {chromium} = require("playwright");
+const {once} = require("node:events");
+const {randomBytes} = require("node:crypto");
+const {mkdirSync} = require("node:fs");
+const {join} = require("node:path");
+
+(async () => {
+  const {start} = await import("./server.js");
+  const secret = randomBytes(24).toString("hex");
+  const server = start({port:0,database:":memory:",secret});
+  await once(server,"listening");
+  const url = "http://127.0.0.1:" + server.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch({channel:"chrome",headless:true});
+    const errors = [];
+    const folder = process.env.CF_SHOTS;
+    if (folder) mkdirSync(folder,{recursive:true});
+    const shot = (page, name) => folder && page.screenshot({path:join(folder,name+".png")});
+    async function client(width=1320,height=896) {
+      const page = await browser.newPage({viewport:{width,height}});
+      page.setDefaultTimeout(6000);
+      page.on("pageerror",error => errors.push(error.message));
+      await page.goto(url);
+      await page.waitForSelector(".card[data-id='CF-0001']");
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+      return page;
+    }
+    const p = await client();
+    await shot(p,"board");
+    const click = (label,page=p) => page.getByRole("button",{name:label,exact:true}).click();
+    const open = id => p.locator(".card[data-id='" + id + "']").click();
+    const wait = (text,page=p) => page.getByText(text,{exact:true}).first().waitFor();
+    const close = () => click("Close");
+    await open("CF-0001");
+    await wait("Navy backpack · CF-0009");
+    await shot(p,"match");
+    await close();
+    await p.selectOption("#field","id");
+    await p.fill("#query","cf-0013");
+    await open("CF-0013"); await wait("No matching found reports yet."); await close();
+    await p.fill("#query","CF-9999"); await wait("Clear filters"); await click("Clear filters");
+    await p.selectOption("#field","category"); await p.fill("#query","books");
+    assert.ok(await p.locator("#grid .card").count());
+    await p.selectOption("#order","az");
+    const ids = () => p.locator("#grid .card").evaluateAll(nodes => nodes.map(n=>n.dataset.id));
+    const before = await ids();
+    await p.selectOption("#algorithm","Bubble"); assert.deepEqual(await ids(),before);
+    await p.fill("#query",""); await p.selectOption("#order","newest");
+    console.log("PASS search, no-match and sort controls");
+    await p.locator("#report").click();
+    await p.selectOption("[name=category]","Bags"); await p.fill("[name=name]","Navy backpack");
+    await p.fill("[name=location]","Central Library"); await p.fill("[name=date]","2026-12-24");
+    await p.fill("[name=description]","Two handles and a front zip.");
+    await shot(p,"report");
+    await click("Post report"); await wait("Navy backpack · CF-0009");
+    await click("Edit"); await p.fill("[name=name]","Canvas bag"); await click("Save changes");
+    await wait("Canvas bag"); await click("Delete"); await click("Confirm deletion");
+    await click("Undo delete"); await p.locator("#title").filter({hasText:"Canvas bag"}).waitFor();
+    await close(); console.log("PASS report, edit, delete and undo");
+    await open("CF-0002"); await click("Claim this item");
+    await p.fill("[name=alias]","Demo Falcon"); await p.fill("[name=evidence]","Tiny orange sticker under the lid.");
+    await click("Submit claim"); await wait("Claim submitted · Q-1");
+    await open("CF-0003"); await click("Claim this item");
+    await p.fill("[name=alias]","Demo Owl"); await p.fill("[name=evidence]","One key has a number stamped on the side.");
+    await click("Submit claim"); await wait("Claim submitted · Q-2");
+    const r = await client();
+    await r.getByText("Review desk",{exact:true}).click();
+    await r.fill("[name=secret]",secret); await click("Unlock desk",r);
+    await wait("Private evidence",r); await shot(r,"review");
+    await r.check("[name=verified]");await click("Approve & mark returned",r);
+    await wait("Approved · CF-0002",r);
+    await r.check("[name=verified]"); await click("Reject",r);
+    await wait("The claim queue is empty.",r);
+    await click("Lock desk",r); await wait("Unlock desk",r);
+    await p.reload(); await p.getByText("My claims",{exact:true}).click();
+    await wait("Approved"); await wait("Rejected");
+    console.log("PASS private review with two claims, decisions and locking");
+    await p.getByText("Performance",{exact:true}).click();
+    await p.waitForSelector("#stats table");
+    assert.equal(await p.locator("tbody tr").count(),12);
+    await shot(p,"performance");await p.selectOption("#metric","date");await p.waitForSelector("#stats table");
+    const mobile = await client(390,844);await shot(mobile,"mobile");
+    await mobile.locator("#report").click(); await mobile.waitForSelector("dialog[open]");
+    assert.ok(await mobile.locator("dialog").evaluate(n => n.scrollWidth <= n.clientWidth));
+    assert.deepEqual(errors,[]);
+    console.log("PASS 12 benchmark rows, both keys, mobile dialog and no script errors");
+  } finally { if (browser) await browser.close(); server.close(); }
+})().catch(error => { console.error(error); process.exitCode=1; });

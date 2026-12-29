@@ -1,0 +1,264 @@
+{
+  "runtime": "v24.22.3",
+  "date": "2026-12-29T20:53:51.056Z",
+  "results": [
+    {
+      "field": "name",
+      "id": "CF-0050",
+      "rows": [
+        {
+          "n": 50,
+          "algorithm": "Linear ID",
+          "us": 2.4663333333333335,
+          "comparisons": 50,
+          "repetitions": 3000,
+          "time": "O(n)",
+          "space": "O(1)"
+        },
+        {
+          "n": 50,
+          "algorithm": "Hash ID",
+          "us": 0.26149999999999807,
+          "comparisons": 1,
+          "repetitions": 3000,
+          "time": "O(1) avg, O(n) worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 50,
+          "algorithm": "Bubble",
+          "us": 547.5650000000002,
+          "comparisons": 1189,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 50,
+          "algorithm": "Insertion",
+          "us": 194.0249999999999,
+          "comparisons": 545,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "field": "name",
+      "id": "CF-0100",
+      "rows": [
+        {
+          "n": 100,
+          "algorithm": "Linear ID",
+          "us": 2.063066666666667,
+          "comparisons": 100,
+          "repetitions": 3000,
+          "time": "O(n)",
+          "space": "O(1)"
+        },
+        {
+          "n": 100,
+          "algorithm": "Hash ID",
+          "us": 0.1422999999999964,
+          "comparisons": 1,
+          "repetitions": 3000,
+          "time": "O(1) avg, O(n) worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 100,
+          "algorithm": "Bubble",
+          "us": 2971.3199999999993,
+          "comparisons": 4895,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 100,
+          "algorithm": "Insertion",
+          "us": 1097.0700000000008,
+          "comparisons": 2309,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "field": "name",
+      "id": "CF-0500",
+      "rows": [
+        {
+          "n": 500,
+          "algorithm": "Linear ID",
+          "us": 10.596766666666658,
+          "comparisons": 500,
+          "repetitions": 3000,
+          "time": "O(n)",
+          "space": "O(1)"
+        },
+        {
+          "n": 500,
+          "algorithm": "Hash ID",
+          "us": 0.044833333333334245,
+          "comparisons": 1,
+          "repetitions": 3000,
+          "time": "O(1) avg, O(n) worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 500,
+          "algorithm": "Bubble",
+          "us": 47191.84000000001,
+          "comparisons": 124009,
+          "repetitions": 5,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 500,
+          "algorithm": "Insertion",
+          "us": 15325.199999999993,
+          "comparisons": 53785,
+          "repetitions": 5,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "field": "date",
+      "id": "CF-0050",
+      "rows": [
+        {
+          "n": 50,
+          "algorithm": "Linear ID",
+          "us": 1.4588666666666843,
+          "comparisons": 50,
+          "repetitions": 3000,
+          "time": "O(n)",
+          "space": "O(1)"
+        },
+        {
+          "n": 50,
+          "algorithm": "Hash ID",
+          "us": 0.04796666666667685,
+          "comparisons": 1,
+          "repetitions": 3000,
+          "time": "O(1) avg, O(n) worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 50,
+          "algorithm": "Bubble",
+          "us": 319.3649999999991,
+          "comparisons": 1189,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 50,
+          "algorithm": "Insertion",
+          "us": 148.5050000000001,
+          "comparisons": 974,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "field": "date",
+      "id": "CF-0100",
+      "rows": [
+        {
+          "n": 100,
+          "algorithm": "Linear ID",
+          "us": 2.475466666666648,
+          "comparisons": 100,
+          "repetitions": 3000,
+          "time": "O(n)",
+          "space": "O(1)"
+        },
+        {
+          "n": 100,
+          "algorithm": "Hash ID",
+          "us": 0.044866666666659206,
+          "comparisons": 1,
+          "repetitions": 3000,
+          "time": "O(1) avg, O(n) worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 100,
+          "algorithm": "Bubble",
+          "us": 632.7999999999975,
+          "comparisons": 4949,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 100,
+          "algorithm": "Insertion",
+          "us": 464.3200000000035,
+          "comparisons": 3216,
+          "repetitions": 20,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "field": "date",
+      "id": "CF-0500",
+      "rows": [
+        {
+          "n": 500,
+          "algorithm": "Linear ID",
+          "us": 9.677166666666684,
+          "comparisons": 500,
+          "repetitions": 3000,
+          "time": "O(n)",
+          "space": "O(1)"
+        },
+        {
+          "n": 500,
+          "algorithm": "Hash ID",
+          "us": 0.10160000000000007,
+          "comparisons": 1,
+          "repetitions": 3000,
+          "time": "O(1) avg, O(n) worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 500,
+          "algorithm": "Bubble",
+          "us": 25078.54000000002,
+          "comparisons": 124450,
+          "repetitions": 5,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        },
+        {
+          "n": 500,
+          "algorithm": "Insertion",
+          "us": 8008.960000000024,
+          "comparisons": 64676,
+          "repetitions": 5,
+          "time": "O(n┬▓) avg/worst",
+          "space": "O(1)"
+        }
+      ],
+      "equal": true
+    }
+  ]
+}
