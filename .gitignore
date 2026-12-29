@@ -1,0 +1,14 @@
+dist/
+site.tar.gz
+.data/
+.env
+.env.*
+*.sqlite*
+*.db*
+node_modules/
+*.log
+*.bundle
+*.zip
+.DS_Store
+playwright-report/
+test-results/
